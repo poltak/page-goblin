@@ -22,6 +22,8 @@ export interface ScreenFrame {
     moreButton: HTMLButtonElement
     moreMenu: HTMLElement
     fullscreenItem: HTMLButtonElement
+    /** Shows in the top bar in place of the search button, on a phone with full screen. */
+    fullscreenButton: HTMLButtonElement
     headText: HTMLElement
     /** The reader view fills this element. */
     stage: HTMLElement
@@ -90,7 +92,8 @@ export function createFrame(): ScreenFrame {
         bookmarkButton: qs('[data-screen-action="bookmark"]', root),
         moreButton: qs('[data-screen-action="more"]', root),
         moreMenu: qs('.menu', root),
-        fullscreenItem: qs('[data-screen-action="fullscreen"]', root),
+        fullscreenItem: qs('.reader-menu-fullscreen', root),
+        fullscreenButton: qs('.reader-bar-fullscreen', root),
         headText: qs('.reader-head-text', root),
         stage: qs('.reader-stage', root),
         dock: qs('.reader-dock', root),

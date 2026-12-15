@@ -157,6 +157,7 @@ describe('the top bar', () => {
         expect(labels).toEqual([
             'Back to the library',
             'Search',
+            'Full screen',
             'Bookmark this page',
             'Contents',
             'Reading settings',
@@ -1526,6 +1527,8 @@ describe('full screen', () => {
     it('has no menu item in a browser with no full screen for elements', () => {
         const { frame } = setup()
         expect(frame.fullscreenItem.hidden).toBe(true)
+        // The phone layout keeps the search button in the top bar.
+        expect(frame.root.classList.contains('reader-can-fullscreen')).toBe(false)
     })
 
     it('enters full screen from the More menu', async () => {
@@ -1540,6 +1543,28 @@ describe('full screen', () => {
         expect(request).toHaveBeenCalledTimes(1)
         expect(frame.fullscreenItem.textContent?.trim()).toBe('Exit full screen')
         expect(iconOf(frame.fullscreenItem)).toBe('#i-minimize')
+    })
+
+    it('enters full screen from the button in the top bar', async () => {
+        const { request } = installFullscreen()
+        const { frame } = setup()
+        // The phone layout shows this button in place of the search button.
+        expect(frame.root.classList.contains('reader-can-fullscreen')).toBe(true)
+        expect(frame.fullscreenButton.getAttribute('aria-label')).toBe('Full screen')
+
+        frame.fullscreenButton.click()
+        await flush()
+        expect(request).toHaveBeenCalledTimes(1)
+        expect(frame.fullscreenButton.getAttribute('aria-label')).toBe('Exit full screen')
+        expect(iconOf(frame.fullscreenButton)).toBe('#i-minimize')
+    })
+
+    it('opens the search panel from the More menu', async () => {
+        const { frame, parts } = setup()
+        frame.moreButton.click()
+        frame.moreMenu.querySelector<HTMLButtonElement>('.reader-menu-search')!.click()
+        await flush()
+        expect(parts.made.search?.open).toHaveBeenCalledTimes(1)
     })
 
     it('keeps the label right when the browser leaves full screen', async () => {
