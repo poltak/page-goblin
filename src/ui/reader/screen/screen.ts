@@ -573,11 +573,17 @@ export function createReaderScreen(options: ReaderScreenOptions): ReaderScreen {
     const fullscreen = createFullscreen({ onChange: renderFullscreen })
     const fullscreenLabel = qs('span', frame.fullscreenItem)
     const fullscreenIcon = qs<SVGElement>('svg', frame.fullscreenItem)
+    const fullscreenButtonIcon = qs<SVGElement>('svg', frame.fullscreenButton)
 
     function renderFullscreen(): void {
         const { active } = fullscreen
         setText(fullscreenLabel, active ? 'Exit full screen' : 'Full screen')
         setIcon(fullscreenIcon, active ? 'minimize' : 'maximize')
+        frame.fullscreenButton.setAttribute(
+            'aria-label',
+            active ? 'Exit full screen' : 'Full screen',
+        )
+        setIcon(fullscreenButtonIcon, active ? 'minimize' : 'maximize')
     }
 
     function toggleFullscreen(): void {
@@ -634,6 +640,16 @@ export function createReaderScreen(options: ReaderScreenOptions): ReaderScreen {
         onSelect: (item) => runAction(item.dataset.screenAction),
     })
     frame.fullscreenItem.hidden = !fullscreen.supported
+    // On a phone, the CSS of this class puts full screen in the top bar and search in the menu.
+    frame.root.classList.toggle('reader-can-fullscreen', fullscreen.supported)
+
+    function warmPanel(event: Event): void {
+        const button = (event.target as Element).closest<HTMLElement>('[data-screen-action]')
+        const action = button?.dataset.screenAction
+        if (action === 'search') search.warm()
+        else if (action === 'contents') contents.warm()
+        else if (action === 'appearance') appearance.warm()
+    }
 
     function onBarClick(event: MouseEvent): void {
         const button = (event.target as Element).closest<HTMLElement>('[data-screen-action]')
@@ -672,13 +688,8 @@ export function createReaderScreen(options: ReaderScreenOptions): ReaderScreen {
         }),
         // A panel that is loaded at the click opens in the click handler. iOS shows the
         // keyboard for the search field only then.
-        on(topBar, 'pointerdown', (event) => {
-            const button = (event.target as Element).closest<HTMLElement>('[data-screen-action]')
-            const action = button?.dataset.screenAction
-            if (action === 'search') search.warm()
-            else if (action === 'contents') contents.warm()
-            else if (action === 'appearance') appearance.warm()
-        }),
+        on(topBar, 'pointerdown', warmPanel),
+        on(frame.moreMenu, 'pointerdown', warmPanel),
     )
 
     // ---------- Keyboard ----------

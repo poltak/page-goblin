@@ -17,13 +17,22 @@
             <span class="reader-book-author"></span>
         </p>
         <button
-            class="icon-btn"
+            class="icon-btn reader-bar-search"
             type="button"
             data-screen-action="search"
             aria-label="Search"
             aria-keyshortcuts="/"
         >
             <svg class="icon icon-lg" aria-hidden="true"><use href="#i-search" /></svg>
+        </button>
+        <button
+            class="icon-btn reader-bar-fullscreen"
+            type="button"
+            data-screen-action="fullscreen"
+            aria-label="Full screen"
+            aria-keyshortcuts="F"
+        >
+            <svg class="icon icon-lg" aria-hidden="true"><use href="#i-maximize" /></svg>
         </button>
         <button
             class="icon-btn"
@@ -151,7 +160,17 @@
 
     <div class="menu" id="reader-more-menu" popover role="menu" aria-label="More">
         <button
-            class="menu-item"
+            class="menu-item reader-menu-search"
+            type="button"
+            role="menuitem"
+            data-screen-action="search"
+            aria-keyshortcuts="/"
+        >
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+            <span>Search</span>
+        </button>
+        <button
+            class="menu-item reader-menu-fullscreen"
             type="button"
             role="menuitem"
             data-screen-action="fullscreen"

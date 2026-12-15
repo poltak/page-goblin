@@ -227,6 +227,23 @@
     }
 }
 
+/*
+ * On a phone, full screen is used more than search. When the browser has full screen, its
+ * button takes the place of the search button in the top bar, and search goes to the menu.
+ */
+@media (min-width: 480px) {
+    .reader-screen :is(.reader-bar-fullscreen, .reader-menu-search) {
+        display: none;
+    }
+}
+
+@media (max-width: 479px) {
+    .reader-screen.reader-can-fullscreen :is(.reader-bar-search, .reader-menu-fullscreen),
+    .reader-screen:not(.reader-can-fullscreen) :is(.reader-bar-fullscreen, .reader-menu-search) {
+        display: none;
+    }
+}
+
 /* On the smallest phones the column has room for two or three letters. It stays empty. */
 @media (max-width: 359px) {
     .reader-book {
